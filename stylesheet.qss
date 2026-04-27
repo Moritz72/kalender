@@ -1,0 +1,217 @@
+QMainWindow, QWidget#root {
+    background-color: #0f0f13;
+}
+
+QWidget {
+    font-family: 'Segoe UI', 'SF Pro Display', sans-serif;
+    color: #e8e8f0;
+}
+
+QWidget#sidebar {
+    background-color: #16161e;
+    border-right: 1px solid #2a2a3a;
+}
+
+QWidget#calendarArea {
+    background-color: #0f0f13;
+}
+
+QLabel#monthYear {
+    font-size: 32px;
+    font-weight: 700;
+    color: #e8e8f0;
+    letter-spacing: -1px;
+}
+
+QLabel#todayBadge {
+    font-size: 11px;
+    font-weight: 600;
+    color: #7c6af7;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+QPushButton#navBtn {
+    background: transparent;
+    border: 1px solid #2a2a3a;
+    border-radius: 8px;
+    color: #8888aa;
+    font-size: 18px;
+    font-weight: 300;
+    padding: 4px 12px;
+    min-width: 36px;
+    min-height: 36px;
+}
+QPushButton#navBtn:hover {
+    background: #1e1e2e;
+    border-color: #7c6af7;
+    color: #e8e8f0;
+}
+
+QPushButton#todayBtn {
+    background: #1e1e2e;
+    border: 1px solid #2a2a3a;
+    border-radius: 8px;
+    color: #8888aa;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 16px;
+}
+QPushButton#todayBtn:hover {
+    background: #2a2a3e;
+    border-color: #7c6af7;
+    color: #e8e8f0;
+}
+
+QLabel#dayHeader {
+    color: #44445a;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+QPushButton#dayCell {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    color: #c8c8e0;
+    font-size: 14px;
+    font-weight: 400;
+    min-width: 44px;
+    min-height: 44px;
+    max-width: 44px;
+    max-height: 44px;
+}
+QPushButton#dayCell:hover {
+    background: #1e1e2e;
+    border-color: #3a3a5a;
+    color: #e8e8f0;
+}
+
+QPushButton#dayCell[today="true"] {
+    background: #7c6af7;
+    color: #ffffff;
+    font-weight: 700;
+    border-color: #7c6af7;
+}
+QPushButton#dayCell[today="true"]:hover {
+    background: #9070ff;
+}
+
+QPushButton#dayCell[selected="true"] {
+    background: #2a1f4a;
+    border-color: #7c6af7;
+    color: #c8aaff;
+}
+
+QPushButton#dayCell[otherMonth="true"] {
+    color: #333348;
+}
+
+QPushButton#dayCell[hasEvent="true"] {
+    /* dot handled in paintEvent override */
+}
+
+QFrame#divider {
+    background: #2a2a3a;
+    max-height: 1px;
+}
+
+QWidget#eventPanel {
+    background: #16161e;
+    border-left: 1px solid #2a2a3a;
+}
+
+QLabel#eventDate {
+    font-size: 14px;
+    font-weight: 600;
+    color: #7c6af7;
+}
+
+QLabel#eventTitle {
+    font-size: 13px;
+    font-weight: 500;
+    color: #e8e8f0;
+}
+
+QLabel#noEvents {
+    color: #44445a;
+    font-size: 13px;
+}
+
+QPushButton#addEventBtn {
+    background: #7c6af7;
+    border: none;
+    border-radius: 10px;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 20px;
+}
+QPushButton#addEventBtn:hover {
+    background: #9070ff;
+}
+
+QWidget#eventScrollContent {
+    background-color: #16161e;
+}
+
+QWidget#eventItem {
+    background: #1e1e2e;
+    border-radius: 8px;
+    border-left: 3px solid #7c6af7;
+}
+
+QLineEdit, QTextEdit {
+    background: #1e1e2e;
+    border: 1px solid #2a2a3a;
+    border-radius: 8px;
+    color: #e8e8f0;
+    font-size: 13px;
+    padding: 8px 12px;
+    selection-background-color: #7c6af7;
+}
+QLineEdit:focus, QTextEdit:focus {
+    border-color: #7c6af7;
+}
+
+QDialog {
+    background: #16161e;
+}
+
+QPushButton#dialogBtn {
+    background: #7c6af7;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 22px;
+}
+QPushButton#dialogBtn:hover {
+    background: #9070ff;
+}
+QPushButton#cancelBtn {
+    background: #1e1e2e;
+    border: 1px solid #2a2a3a;
+    border-radius: 8px;
+    color: #8888aa;
+    font-size: 13px;
+    padding: 9px 22px;
+}
+QPushButton#cancelBtn:hover {
+    background: #2a2a3e;
+    color: #e8e8f0;
+}
+
+QScrollBar:vertical {
+    background: transparent;
+    width: 6px;
+}
+QScrollBar::handle:vertical {
+    background: #2a2a3a;
+    border-radius: 3px;
+}
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0;
+}

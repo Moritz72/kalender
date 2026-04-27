@@ -1,0 +1,106 @@
+[project]
+name = "kalender"
+version = "0.1.0"
+description = "A calendar desktop app."
+readme = "README.md"
+authors = [{ name = "Moritz Eckert", email = "MoritzEckert@web.de" }]
+license = { text = "MIT" }
+keywords = ["calendar"]
+dependencies = [
+    "pydantic>=2.12.5",
+    "PySide6>=6.10.2",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.14",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+
+[project.urls]
+Homepage = "https://github.com/Moritz72/kalender"
+Repository = "https://github.com/Moritz72/kalender"
+
+[project.optional-dependencies]
+dev = [
+    "mypy>=1.0",
+    "ruff>=0.14",
+    "black>=24.0",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["kalender"]
+package-dir = {"" = "src"}
+
+[tool.mypy]
+files = ["src"]
+strict = true
+
+[tool.ruff]
+src = ["src"]
+target-version = "py314"
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+known-first-party = ["kalender"]
+
+[tool.ruff.lint]
+fixable = ["ALL"]
+unfixable = []
+select = [
+  "E",    # pycodestyle (errors)
+  "W",    # pycodestyle warnings (e.g., whitespace)
+  "F",    # pyflakes
+  "I",    # isort
+  "B",    # flake8-bugbear
+  "UP",   # pyupgrade
+  "C4",   # flake8-comprehensions
+  "N",    # pep8-naming
+  "S",    # flake8-bandit (security)
+  "TCH",  # flake8-type-checking
+  "TID",  # tidy imports
+  "PL",   # pylint-like rules
+  "D",    # pydocstyle (docstring conventions)
+  "Q",    # flake8-quotes (consistent quotes)
+  "SIM",  # flake8-simplify (simpler conditionals)
+  "RET",  # flake8-return (consistent, explicit returns)
+  "PERF", # perflint (obvious performance footguns)
+  "RUF",  # Ruff-native rules (modern Python best practices)
+  "ANN",  # type annotation enforcement
+  "EM",   # exception message style
+]
+ignore = [
+  "D100",  # module docstring
+  "D104",  # package docstring
+  "D203",  # blank line before class
+  "D212",  # multi line summary first line
+  "E501",  # line length
+]
+
+[tool.black]
+line-length = 120
+target-version = ['py314']
+skip-string-normalization = false
+include = '\.pyi?$'
+exclude = '''
+/(
+    \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | _build
+  | buck-out
+  | build
+  | dist
+)/
+'''
